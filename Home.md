@@ -19,6 +19,26 @@ count($arrayObject); // 3
 
 ```
 
+### Fi1a\Collection\DataType\PathAccess класс реализует доступ по пути к значениям
+
+Реализует интерфейс Fi1a\Collection\DataType\IPathAccess. Данный класс позволяет получать доступ к ключам массива по пути (foo:bar:baz).
+
+```php
+use Fi1a\Collection\DataType\PathAccess;
+
+$register = new PathAccess(['foo' => ['bar' => ['baz' => 1], 'qux' => 2,],]);
+
+$register->get('foo:bar:baz'); // 1
+$register->get('foo:qux'); // 2
+
+$register->has('foo:bar'); // true
+$register->has('foo:bar:baz'); // true
+$register->has('foo:bar:baz:bat'); // false
+
+...
+
+```
+
 ## Коллекции
 
 ### Базовая коллекция значений Fi1a\Collection\Collection
