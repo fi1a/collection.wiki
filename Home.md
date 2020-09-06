@@ -1,3 +1,24 @@
+## Типы данных
+
+### Объект Fi1a\Collection\DataType\ArrayObject работающий также как и массив
+
+Обертка базового класса \ArrayObject реализующая интерфейс Fi1a\Collection\DataType\IArrayObject.
+
+```php
+use Fi1a\Collection\DataType\ArrayObject;
+
+$arrayObject = new ArrayObject(['foo', 'bar', 'baz',]);
+
+foreach ($arrayObject as $value) {
+    $value; // 'foo', 'bar', 'baz'
+}
+
+count($arrayObject); // 3
+
+...
+
+```
+
 ## Коллекции
 
 ### Базовая коллекция значений Fi1a\Collection\Collection
@@ -13,7 +34,7 @@ $collection[] = 'foo';
 $collection[] = 'bar';
 
 foreach ($collection as $item) {
-    $item; // foo, bar
+    $item; // 'foo', 'bar'
 }
 
 count($collection); // 2
@@ -66,7 +87,7 @@ $collection[] = 'baz';
 $collection[] = new Foo('qux');
 
 foreach ($collection as $foo) {
-    $foo->getValue(); // bar, baz, qux
+    $foo->getValue(); // 'bar', 'baz', 'qux'
 }
 
 ...
@@ -86,7 +107,7 @@ $collection[] = ['bar',];
 $collection[] = new ArrayObject(['baz',]);
 
 foreach ($collection as $item) {
-    $item[0]; // foo, bar, baz
+    $item[0]; // 'foo', 'bar', 'baz'
 }
 
 count($collection); // 3
