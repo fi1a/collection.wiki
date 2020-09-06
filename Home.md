@@ -2,7 +2,7 @@
 
 ### Базовая коллекция значений Fi1a\Collection\Collection
 
-Реализует интерфейс Fi1a\Collection\ICollection
+Реализует интерфейс Fi1a\Collection\ICollection.
 
 ```php
 use Fi1a\Collection\Collection;
@@ -28,7 +28,7 @@ $collection->has(2); // false
 
 ### Коллекции экземпляров классов
 
-Реализует интерфейс Fi1a\Collection\IInstanceCollection
+Реализует интерфейс Fi1a\Collection\IInstanceCollection.
 
 ```php
 use Fi1a\Collection\AInstanceCollection;
@@ -68,6 +68,50 @@ $collection[] = new Foo('qux');
 foreach ($collection as $foo) {
     $foo->getValue(); // bar, baz, qux
 }
+
+...
+
+```
+
+### Коллекция экземпляров классов Fi1a\Collection\DataType\ArrayObject
+
+Частная реализация коллекции Fi1a\Collection\AInstanceCollection для классов ArrayObject.
+
+```php
+use Fi1a\Collection\ArrayObjectCollection;
+use Fi1a\Collection\DataType\ArrayObject;
+
+$collection = new ArrayObjectCollection([['foo',],]);
+$collection[] = ['bar',];
+$collection[] = new ArrayObject(['baz',]);
+
+foreach ($collection as $item) {
+    $item[0]; // foo, bar, baz
+}
+
+count($collection); // 3
+
+...
+
+```
+
+### Коллекция экземпляров классов Fi1a\Collection\DataType\PathAccess
+
+Частная реализация коллекции Fi1a\Collection\AInstanceCollection для классов PathAccess.
+
+```php
+use Fi1a\Collection\PathAccessCollection;
+use Fi1a\Collection\DataType\PathAccess;
+
+$collection = new PathAccessCollection([['foo' => ['bar' => 1,],],]);
+$collection[] = ['foo' => ['bar' => 2,],];
+$collection[] = new PathAccess(['foo' => ['bar' => 3,],]);
+
+foreach ($collection as $item) {
+    $item->get('foo:bar'); // 1, 2, 3
+}
+
+count($collection); // 3
 
 ...
 
