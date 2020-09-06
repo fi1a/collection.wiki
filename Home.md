@@ -39,11 +39,38 @@ $register->has('foo:bar:baz:bat'); // false
 
 ```
 
-### Объект-значение Fi1a\Collection\DataType\ValueObject с методами get/set
+### Объект-значение Fi1a\Collection\DataType\ValueObject с методами set/get
 
-Реализует интерфейс Fi1a\Collection\DataType\IValueObject. Предоставляет возможность иметь get/set методы для значений в классе.
+Реализует интерфейс Fi1a\Collection\DataType\IValueObject. Предоставляет возможность задать set/get методы для значений и работает также как и массив.
 
 ```php
+use Fi1a\Collection\DataType\ValueObject;
+
+class Foo extends ValueObject
+{
+    public function getBar(): string
+    {
+        return (string)$this->modelGet('bar');
+    }
+
+    public function setBar(string $bar): self
+    {
+        $this->modelSet('bar', $bar . 'baz');
+
+        return $this;
+    }
+}
+
+$valueObject = new Foo();
+
+$valueObject['bar'] = 'bar';
+
+isset($valueObject['bar']); // true
+$valueObject['bar']; // 'barbaz'
+$valueObject->getBar(); // 'barbaz'
+
+...
+
 ```
 
 ## Коллекции
