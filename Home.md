@@ -1,8 +1,8 @@
 ## Типы данных
 
-### Объект Fi1a\Collection\DataType\ArrayObject работающий также как и массив
+### Объект Fi1a\Collection\DataType\ArrayObject, работающий также как и массив
 
-Обертка базового класса \ArrayObject реализующая интерфейс Fi1a\Collection\DataType\IArrayObject.
+Обертка базового класса \ArrayObject, реализующая интерфейс Fi1a\Collection\DataType\IArrayObject.
 
 ```php
 use Fi1a\Collection\DataType\ArrayObject;
