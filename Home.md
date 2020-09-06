@@ -39,6 +39,13 @@ $register->has('foo:bar:baz:bat'); // false
 
 ```
 
+### Объект-значение Fi1a\Collection\DataType\ValueObject с методами get/set
+
+Реализует интерфейс Fi1a\Collection\DataType\IValueObject. Предоставляет возможность иметь get/set методы для значений в классе.
+
+```php
+```
+
 ## Коллекции
 
 ### Базовая коллекция значений Fi1a\Collection\Collection
