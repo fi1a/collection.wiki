@@ -85,7 +85,7 @@ use Fi1a\Collection\Collection;
 $collection = new Collection();
 
 $collection[] = 'foo';
-$collection[] = 'bar';
+$collection->add('bar');
 
 foreach ($collection as $item) {
     $item; // 'foo', 'bar'
